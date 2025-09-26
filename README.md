@@ -1,30 +1,34 @@
 # Booking Service API
 
-A FastAPI booking system I built for managing service appointments with user authentication and admin controls.
+A FastAPI-based booking system I developed to handle service appointments, featuring user authentication and admin management.
 
 ## Why I Built It This Way
 
 ### Technology Choices
 
-I went with **FastAPI** because it gives you automatic API docs and handles async operations really well. Coming from other frameworks, the type hints and automatic validation were game-changers for catching bugs early.
+I chose **FastAPI** because it provides automatic API documentation and excels at handling async operations. Compared to other frameworks, its type hints and built-in validation made a huge difference in catching bugs early.
+
 
 **MongoDB** was my database choice, and here's why that made sense:
 
-- Booking data isn't super relational - you've got users, services, bookings, and reviews that don't need complex joins
-- The async MongoDB driver (Motor) plays nicely with FastAPI's async nature
-- When you're dealing with different types of services (haircuts vs dental appointments), the flexible schema helps
-- Scaling horizontally is easier when you inevitably get more traffic
+* Booking data isn’t heavily relational—users, services, bookings, and reviews don’t require complex joins
+* The async MongoDB driver (Motor) integrates smoothly with FastAPI’s async flow
+* A flexible schema makes handling varied services (like haircuts versus dental appointments) straightforward
+* Horizontal scaling is simpler as traffic inevitably grows
 
-I structured the code using clean architecture because I've been burned by spaghetti code before:
 
-- Models handle data validation (Pydantic does the heavy lifting)
-- Repositories talk to the database
-- Services contain all the business rules
-- Routers just handle HTTP stuff
+I organized the codebase with clean architecture to avoid spaghetti code:
+
+* **Models** manage data validation (with Pydantic doing most of the work)
+* **Repositories** handle database interactions
+* **Services** define and enforce business logic
+* **Routers** take care of HTTP requests and responses
+
 
 ### Security Decisions
 
-For authentication, I implemented JWT tokens because they're stateless and work well for APIs. Password hashing uses bcrypt because it's battle-tested. The role system is simple - just users and admins - but you could easily extend it.
+For authentication, I used **JWT tokens** since they’re stateless and ideal for APIs. Passwords are hashed with **bcrypt** for security, and the role system is kept simple with **users** and **admins**, though it can be extended if needed.
+
 
 ## Getting This Running Locally
 
@@ -147,15 +151,16 @@ The tests run quickly since they don't require MongoDB or external services - pe
 
 ## Environment Variables
 
-Here's what you can configure:
+Here are the configurable options:
 
-| Variable                      | What It Does                         | Default Value               | Must Set? |
-| ----------------------------- | ------------------------------------ | --------------------------- | --------- |
-| `MONGODB_URL`                 | Where to find MongoDB                | `mongodb://localhost:27017` | No        |
-| `SECRET_KEY`                  | Signs your JWT tokens (CHANGE THIS!) | `your-secret-key-here...`   | **YES**   |
-| `ALGORITHM`                   | JWT signing algorithm                | `HS256`                     | No        |
-| `ACCESS_TOKEN_EXPIRE_MINUTES` | How long tokens last                 | `30`                        | No        |
-| `DB_NAME`                     | Database name                        | `booking_service`           | No        |
+| Variable                      | Purpose                                 | Default Value               | Required |
+| ----------------------------- | --------------------------------------- | --------------------------- | -------- |
+| `MONGODB_URL`                 | MongoDB connection string               | `mongodb://localhost:27017` | No       |
+| `SECRET_KEY`                  | Used to sign JWT tokens (**change it**) | `your-secret-key-here...`   | **Yes**  |
+| `ALGORITHM`                   | Algorithm for JWT signing               | `HS256`                     | No       |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | Token expiration time (in minutes)      | `30`                        | No       |
+| `DB_NAME`                     | Name of the database                    | `booking_service`           | No       |
+
 
 ### Sample Configurations
 
